@@ -1,0 +1,43 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #3a7ca5;
+  --green: #5b8c3e;
+  --light-blue: #e8f1f8;
+  --light-green: #edf5e4;
+  --zebra-blue: #f5fafd;
+  --zebra-green: #f7fbf3;
+  --star-bg: #fff8e1;
+  --star-text: #b45309;
+  --star-border: #f59e0b;
+  --dark: #222;
+  --gray: #777;
+  --light-gray: #d0d0d0;
+  --bg: #f0f2f5;
+  --white: #fff;
+
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  color: var(--dark);
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* hide number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}

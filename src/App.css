@@ -1,0 +1,400 @@
+/* ─── Layout ─── */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.worksheet {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  max-width: 780px;
+  width: 100%;
+  padding: 32px 28px;
+}
+
+/* ─── Header ─── */
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header__line {
+  height: 3px;
+  background: var(--blue);
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.header__line--green {
+  background: var(--green);
+  height: 2px;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.header__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+}
+
+.header__subtitle {
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* ─── Name row ─── */
+
+.name-row {
+  margin-bottom: 12px;
+}
+
+.name-label {
+  font-size: 0.9rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name-input {
+  border: none;
+  border-bottom: 2px dotted var(--light-gray);
+  font-size: 1rem;
+  padding: 4px 8px;
+  outline: none;
+  width: 200px;
+  transition: border-color 0.2s;
+}
+
+.name-input:focus {
+  border-bottom-color: var(--blue);
+}
+
+/* ─── Legend ─── */
+
+.legend {
+  font-size: 0.8rem;
+  color: #888;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.legend-star {
+  color: var(--star-text);
+  font-style: normal;
+}
+
+/* ─── Sections ─── */
+
+.sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+.section-header {
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: white;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.section-header--blue {
+  background: var(--blue);
+}
+
+.section-header--green {
+  background: var(--green);
+}
+
+/* ─── Table ─── */
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.subheader th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section--blue .subheader th {
+  background: var(--light-blue);
+  color: var(--blue);
+}
+
+.section--green .subheader th {
+  background: var(--light-green);
+  color: var(--green);
+}
+
+.col-nr {
+  width: 42px;
+  text-align: center;
+}
+
+.col-task {
+  text-align: left;
+  padding-left: 10px;
+}
+
+.col-answer {
+  width: 90px;
+  text-align: center;
+}
+
+/* ─── Task rows ─── */
+
+.task-row td {
+  padding: 7px 8px;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+}
+
+.task-row:hover td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+/* Zebra striping */
+.section--blue .task-row:nth-child(odd) td {
+  background: var(--zebra-blue);
+}
+
+.section--green .task-row:nth-child(odd) td {
+  background: var(--zebra-green);
+}
+
+/* Hard rows (division > 100) */
+.task-row--hard td {
+  background: var(--star-bg) !important;
+  font-weight: 600;
+  color: var(--star-text);
+}
+
+.task-row--hard td:first-child {
+  border-left: 3px solid var(--star-border);
+}
+
+.star {
+  font-size: 0.75rem;
+}
+
+/* Correct / wrong feedback */
+.task-row--correct td {
+  background: #eafbe7 !important;
+}
+
+.task-row--wrong td {
+  background: #fef2f2 !important;
+}
+
+/* ─── Answer input ─── */
+
+.answer-input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: white;
+}
+
+.answer-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(58, 124, 165, 0.15);
+}
+
+.answer-input:disabled {
+  background: #fafafa;
+}
+
+.input--correct {
+  border-color: #22c55e !important;
+  background: #f0fdf4 !important;
+  color: #166534;
+  font-weight: 700;
+}
+
+.input--wrong {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+  color: #991b1b;
+}
+
+.correct-answer {
+  display: block;
+  font-size: 0.75rem;
+  color: #22c55e;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.check-mark {
+  display: block;
+  font-size: 0.85rem;
+  color: #22c55e;
+  font-weight: 700;
+}
+
+/* ─── Score bar ─── */
+
+.score-bar {
+  position: relative;
+  background: #f0f0f0;
+  border-radius: 10px;
+  height: 44px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.score-bar__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.score-bar__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+
+/* ─── Actions ─── */
+
+.actions {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.btn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--check {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 4px 12px rgba(58, 124, 165, 0.3);
+}
+
+.btn--check:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(58, 124, 165, 0.4);
+}
+
+.btn--new {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(91, 140, 62, 0.3);
+}
+
+.btn--new:hover {
+  box-shadow: 0 6px 20px rgba(91, 140, 62, 0.4);
+}
+
+/* ─── Footer ─── */
+
+.footer-msg {
+  text-align: center;
+  font-style: italic;
+  color: var(--blue);
+  font-size: 0.95rem;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 600px) {
+  .worksheet {
+    padding: 20px 14px;
+    border-radius: 0;
+  }
+
+  .app {
+    padding: 0;
+  }
+
+  .sections {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .header__title {
+    font-size: 1.3rem;
+  }
+
+  .answer-input {
+    width: 50px;
+    font-size: 0.85rem;
+  }
+
+  .col-task {
+    font-size: 0.85rem;
+  }
+}
+
+/* ─── Print ─── */
+
+@media print {
+  .app {
+    padding: 0;
+  }
+
+  .worksheet {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .actions,
+  .name-row,
+  .score-bar {
+    display: none;
+  }
+}
